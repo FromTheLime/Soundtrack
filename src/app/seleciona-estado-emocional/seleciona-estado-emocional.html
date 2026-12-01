@@ -1,1 +1,5 @@
-<p>seleciona-estado-emocional works!</p>
+<div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+@for (mood of moods; track mood.id) {
+    <button class="rounded-2xl p-6 text-white font-semibold {{ mood.cor }}" (click)="ToRecomendacoes(mood.id)">{{ mood.rotulo + ' ' + mood.emoji }}</button>
+}
+</div>

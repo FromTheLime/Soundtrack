@@ -1,4 +1,15 @@
-import { Service } from '@angular/core';
+import { Injectable } from '@angular/core';
+import { MOODS } from './moods';
 
-@Service()
-export class EstadoEmocionalService {}
+@Injectable({ providedIn: 'root' })
+export class EstadoEmocionalService {
+    
+    buscarPorId(id: string) {
+        return MOODS.find(m => m.id === id);
+    }
+
+    listar() {
+        return MOODS;
+    }
+
+}
