@@ -1,5 +1,6 @@
 import express from "express";
 import db from "./db/db";
+import UsuarioRouter from "./usuario/UsuarioRouter"
 
 const app = express();
 const PORT = 3000;
@@ -7,11 +8,15 @@ const PORT = 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Rotas
+app.use("/usuarios", UsuarioRouter);
+
 app.get("/", (req, res) => {
     res.json({
         message: "API funcionando!"
     });
 });
+
 
 app.listen(PORT, () => {
     console.log("Banco de dados inicializado!");
