@@ -34,6 +34,16 @@ export default class UsuarioService {
         return usuario;
     }
 
+    findByEmail(email: string): Usuario {
+        const usuario = this.repository.findByEmail(email);
+
+        if (!usuario) {
+            throw new Error("Usuário não encontrado!");
+        }
+
+        return usuario;
+    }
+
     update(id: number, nome: string, email: string, senha: string): boolean {
         const usuarioExistente = this.findById(id);
 

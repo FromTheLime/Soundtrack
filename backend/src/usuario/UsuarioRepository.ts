@@ -49,6 +49,23 @@ export default class UsuarioRepository {
         );
     }
 
+    findByEmail(email: string): Usuario | undefined {
+        const stmt = db.prepare(
+            "SELECT * FROM usuarios WHERE email = ?"
+        );
+
+        const row = stmt.get(email) as any;
+
+        if (!row) return undefined;
+
+        return new Usuario(
+            row.id,
+            row.nome,
+            row.email,
+            row.senha,
+        );
+    }
+
     update(usuario: Usuario): boolean {
         const stmt = db.prepare(`
             UPDATE usuarios

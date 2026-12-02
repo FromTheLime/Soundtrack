@@ -1,6 +1,7 @@
 import express from "express";
 import db from "./db/db";
 import UsuarioRouter from "./usuario/UsuarioRouter"
+import AuthRouter from "./auth/AuthRouter"
 
 const app = express();
 const PORT = 3000;
@@ -10,6 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Rotas
 app.use("/usuarios", UsuarioRouter);
+app.use("/auth", AuthRouter)
 
 app.get("/", (req, res) => {
     res.json({
