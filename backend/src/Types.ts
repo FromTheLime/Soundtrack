@@ -7,7 +7,6 @@ export type Musica = {
     nomeAlbum: string 
     urlCapa: string 
     generoMusicial: string 
-    
 }
 
 export type ResultadoAPI = {
