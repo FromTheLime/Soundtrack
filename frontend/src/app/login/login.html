@@ -1,0 +1,52 @@
+<div class="login-page">
+  @if (imagem) {
+    <img class="login-photo" [src]="imagem" alt="Lago tranquilo cercado por árvores" />
+  } @else {
+    <div class="login-photo" [style.background-image]="fundo"></div>
+  }
+  <div class="login-content">
+    <span class="wordmark">
+      <app-icone nome="audio-lines" class="brand-symbol" [tamanho]="28" />Soundtrack
+    </span>
+
+    <section class="login-main">
+      <h1>Soundtrack</h1>
+      <p class="login-subtitle">A vida tem muitos sentimentos.<br />Cada um merece sua própria trilha.</p>
+
+      <div class="login-tabs" role="tablist" aria-label="Acesso">
+        @for (m of modos; track m) {
+          <button type="button" role="tab" class="login-tab inline-flex cursor-pointer items-center justify-center whitespace-nowrap text-sm font-medium transition-colors"
+                  [attr.aria-selected]="modo() === m" (click)="modo.set(m)">
+            {{ m === 'entrar' ? 'Entrar' : 'Criar conta' }}
+          </button>
+        }
+      </div>
+
+      <form class="login-form" (ngSubmit)="enviar()">
+        @if (modo() === 'criar') {
+          <label>Seu nome
+            <input class="login-input" name="nome" [(ngModel)]="nome" autocomplete="name" />
+          </label>
+        }
+        <label>E-mail
+          <input type="email" class="login-input" name="email" [(ngModel)]="email" autocomplete="email" />
+        </label>
+        <label>Senha
+          <input type="password" class="login-input" name="senha" [(ngModel)]="senha"
+                 [attr.autocomplete]="modo() === 'entrar' ? 'current-password' : 'new-password'" />
+        </label>
+        @if (erro()) {
+          <p class="text-sm text-red-300" role="alert">{{ erro() }}</p>
+        }
+        <button type="submit" [disabled]="carregando()"
+                class="mt-2 inline-flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-md bg-[var(--mint)] px-8 text-sm font-medium text-[var(--ink)] transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60">
+          {{ modo() === 'entrar' ? 'Entrar' : 'Criar conta' }}
+          <app-icone nome="arrow-right" [tamanho]="16" />
+        </button>
+      </form>
+
+      <p class="login-bottom">Feito para sentir. Feito para ouvir.</p>
+    </section>
+  </div>
+  <div class="login-caption"><span>Respira. Aperta o play.</span>Um momento só seu.</div>
+</div>

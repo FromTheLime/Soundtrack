@@ -1,0 +1,37 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a routerLink="/sentimentos" class="wordmark">
+      <app-icone nome="audio-lines" class="brand-symbol" [tamanho]="28" />Soundtrack
+    </a>
+
+    <nav class="main-nav">
+      <a routerLink="/sentimentos" routerLinkActive #desc="routerLinkActive" class="nav-link"
+         [attr.data-status]="desc.isActive ? 'active' : null">
+        <app-icone nome="compass" [tamanho]="16" />Descobrir
+      </a>
+      <a routerLink="/favoritos" routerLinkActive #fav="routerLinkActive" class="nav-link"
+         [attr.data-status]="fav.isActive ? 'active' : null">
+        <app-icone nome="heart" [tamanho]="16" />Favoritas
+      </a>
+    </nav>
+
+    @if (sessao.usuario(); as u) {
+      <div class="account">
+        <span class="avatar">{{ inicial() }}</span>
+        <span>{{ u.nome }}</span>
+        <button type="button" class="cursor-pointer text-xs text-muted-foreground underline" (click)="sair()">Sair</button>
+      </div>
+    }
+  </div>
+</header>
+
+<main [class.page-content]="!fullBleed()">
+  <ng-content />
+</main>
+
+@if (!fullBleed()) {
+  <footer class="site-footer">
+    <span>Soundtrack</span>
+    <span>Feito para sentir. Feito para ouvir.</span>
+  </footer>
+}

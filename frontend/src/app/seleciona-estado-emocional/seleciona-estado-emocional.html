@@ -1,5 +1,27 @@
-<div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-@for (mood of moods; track mood.id) {
-    <button class="rounded-2xl p-6 text-white font-semibold {{ mood.cor }}" (click)="ToRecomendacoes(mood.id)">{{ mood.rotulo + ' ' + mood.emoji }}</button>
-}
-</div>
+<app-shell>
+  <p class="eyebrow"><app-icone nome="audio-lines" [tamanho]="16" />Em sintonia com você</p>
+  <h1 class="page-heading">Como você está hoje?</h1>
+  <p class="page-intro">Deixa o sentimento escolher a próxima música.</p>
+
+  <div class="section-head">
+    <h2>Encontre sua frequência</h2>
+    <span>{{ moods.length }} sentimentos. Infinitas conexões.</span>
+  </div>
+
+  <div class="mood-grid">
+    @for (m of moods; track m.id; let i = $index) {
+      <a class="mood-card" [routerLink]="['/recomendacoes', m.id]">
+        <div class="art-wrap">
+          @if (visual[m.id].imagem) {
+            <img class="mood-art" [src]="visual[m.id].imagem" [alt]="m.rotulo" [attr.loading]="i < 5 ? 'eager' : 'lazy'" />
+          } @else {
+            <div class="mood-art flex items-center justify-center text-6xl" [style.background-image]="gradiente(m.id)">{{ arte[m.id].emoji }}</div>
+          }
+          <span class="art-arrow"><app-icone nome="arrow-up-right" [tamanho]="16" /></span>
+        </div>
+        <h3>{{ m.rotulo }}</h3>
+        <p>{{ visual[m.id].tagline }}</p>
+      </a>
+    }
+  </div>
+</app-shell>

@@ -1,4 +1,3 @@
-
 import { Request, Response } from "express";
 import UsuarioService from "./UsuarioService";
 import Usuario from "./UsuarioModel";

@@ -1,0 +1,41 @@
+<table class="track-table">
+  <thead>
+    <tr>
+      <th class="track-num">#</th>
+      <th>Título</th>
+      <th class="track-album">Álbum</th>
+      <th class="track-time">Duração</th>
+      <th class="track-fav"></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (m of musicas(); track m.id; let i = $index) {
+      <tr [class.bg-accent]="player.tocando() === m.id">
+        <td class="track-num">{{ i + 1 }}</td>
+        <td>
+          <div class="track-name">
+            <button type="button" class="track-disc cursor-pointer" (click)="alternar(m)"
+                    [attr.aria-label]="(player.tocando() === m.id ? 'Pausar ' : 'Tocar ') + m.titulo">
+              <app-icone [nome]="player.tocando() === m.id ? 'pause' : 'play'" [tamanho]="16" />
+            </button>
+            <div class="track-label">
+              <strong>{{ m.titulo }}</strong>
+              <span>{{ m.artista }}</span>
+            </div>
+          </div>
+        </td>
+        <td class="track-album">{{ m.album }}</td>
+        <td class="track-time">{{ m.duracao }}</td>
+        <td class="track-fav">
+          <button type="button"
+                  class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-accent"
+                  [class.favorite-active]="sessao.ehFavorito(m.id)"
+                  [attr.aria-label]="sessao.ehFavorito(m.id) ? 'Remover dos favoritos' : 'Favoritar'"
+                  (click)="sessao.alternarFavorito(m.id)">
+            <app-icone nome="heart" [tamanho]="16" />
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

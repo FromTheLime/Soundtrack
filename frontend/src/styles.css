@@ -1,3 +1,187 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
 
-@import 'tailwindcss';
+@theme inline {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--hero-foreground);
+  --color-hero-foreground: var(--hero-foreground);
+}
+:root {
+  --background: oklch(0.975 0.004 160);
+  --foreground: oklch(0.22 0.014 170);
+  --card: oklch(0.995 0.002 160);
+  --primary: oklch(0.47 0.11 165);
+  --primary-foreground: oklch(0.99 0.004 160);
+  --muted: oklch(0.935 0.008 160);
+  --muted-foreground: oklch(0.51 0.013 170);
+  --accent: oklch(0.91 0.032 165);
+  --border: oklch(0.88 0.01 160);
+  --destructive: oklch(0.6 0.2 20);
+  --hero-foreground: oklch(0.99 0.006 130);
+  --ink: oklch(0.18 0.009 170);
+  --mint: oklch(0.88 0.115 155);
+  --hero-scrim: linear-gradient(90deg, oklch(0.1 0.012 160 / .85), oklch(0.12 0.01 160 / .12));
+  --login-scrim: linear-gradient(90deg, oklch(0.12 0.01 160 / .95) 0%, oklch(0.12 0.01 160 / .82) 40%, oklch(0.12 0.01 160 / .2) 100%);
+  --art-shadow: 0 8px 25px oklch(0.15 0.02 160 / .12);
+}
+* { border-color: var(--border); }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); letter-spacing: 0; }
+h1,h2,h3 { font-family: var(--font-display); letter-spacing: 0; }
+a, button, input { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+.site-header { height: 88px; border-bottom: 1px solid var(--border); background: var(--card); }
+.header-inner { max-width: 1200px; height: 100%; margin: auto; padding: 0 32px; display: flex; align-items: center; gap: 48px; }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-display); font-size: 23px; font-weight: 700; }
+.brand-symbol { color: var(--primary); width: 28px; height: 28px; }
+.main-nav { display: flex; gap: 30px; height: 100%; align-items: center; }
+.nav-link { display: flex; align-items: center; gap: 8px; height: 100%; font-size: 14px; color: var(--muted-foreground); border-bottom: 3px solid transparent; padding-top: 3px; }
+.nav-link[data-status="active"] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.account { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.avatar { font-size: 12px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--primary); font-weight: 600; }
+.page-content { max-width: 1200px; margin: auto; padding: 52px 32px 64px; min-height: calc(100vh - 158px); }
+.eyebrow { color: var(--primary); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
+.page-heading { font-size: 42px; line-height: 1.15; font-weight: 600; margin: 0 0 12px; }
+.page-intro { color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.section-head { display: flex; align-items: center; justify-content: space-between; margin: 38px 0 20px; font-size: 13px; }
+.section-head h2 { font-size: 18px; font-weight: 600; }
+.section-head span { color: var(--muted-foreground); }
+.mood-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 28px 22px; }
+.mood-card { display: block; min-width: 0; }
+.mood-art { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; box-shadow: var(--art-shadow); }
+.mood-card .art-wrap { position: relative; transition: transform .25s ease; }
+.mood-card:hover .art-wrap { transform: translateY(-4px); }
+.art-arrow { position: absolute; bottom: 12px; right: 12px; width: 30px; height: 30px; display: grid; place-items: center; background: var(--card); color: var(--ink); border-radius: 50%; }
+.mood-card h3 { font-family: var(--font-sans); font-size: 15px; font-weight: 600; margin: 12px 0 3px; }
+.mood-card p { font-size: 12px; color: var(--muted-foreground); }
+.site-footer { border-top: 1px solid var(--border); max-width: 1136px; margin: auto; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; color: var(--muted-foreground); font-size: 11px; }
+.mood-page { color: var(--foreground); min-height: calc(100vh - 88px); background: var(--background); }
+.mood-hero { position: relative; min-height: 350px; overflow: hidden; color: var(--hero-foreground); }
+.hero-photo { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.mood-hero::after { content: ""; position: absolute; inset: 0; background: var(--hero-scrim); }
+.hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: auto; padding: 42px 32px; }
+.hero-back { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; opacity: .85; margin-bottom: 35px; }
+.hero-kicker { font-size: 11px; text-transform: uppercase; margin-bottom: 9px; opacity: .8; }
+.mood-title { font-size: 64px; line-height: 1.1; font-weight: 600; margin-bottom: 10px; }
+.hero-caption { font-size: 16px; line-height: 1.6; max-width: 440px; }
+.hero-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; opacity: .75; margin-top: 22px; }
+.track-section { max-width: 1200px; margin: auto; padding: 20px 32px 50px; }
+.track-toolbar { display: flex; align-items: center; justify-content: space-between; margin: 0 0 18px; }
+.track-toolbar h2 { font-size: 19px; font-weight: 600; }
+.track-toolbar p { color: var(--muted-foreground); font-size: 12px; margin-top: 3px; }
+.track-table { width: 100%; table-layout: fixed; font-size: 13px; }
+.track-table th { color: var(--muted-foreground); text-align: left; font-size: 10px; text-transform: uppercase; font-weight: 500; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.track-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.track-table tbody tr { transition: background .15s; }
+.track-table tbody tr:hover { background: var(--accent); }
+.track-num { width: 48px; color: var(--muted-foreground); }
+.track-time { width: 75px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+.track-fav { width: 64px; }
+.track-album { width: 28%; color: var(--muted-foreground); }
+.track-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.track-disc { width: 37px; height: 37px; flex-shrink: 0; border-radius: 50%; background: var(--muted); color: var(--primary); display: grid; place-items: center; }
+.track-label { min-width: 0; }
+.track-label strong { display: block; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.track-label span { display: block; font-size: 11px; color: var(--muted-foreground); margin-top: 3px; }
+.favorite-active { color: var(--destructive); }
+.favorite-active svg { fill: currentColor; }
+.favorites-heading { display: flex; align-items: center; gap: 22px; }
+.favorites-icon { display: grid; place-items: center; width: 84px; height: 84px; background: var(--accent); color: var(--primary); border-radius: 8px; }
+.empty-state { text-align: center; padding: 90px 20px; }
+.empty-state svg { margin: 0 auto 18px; color: var(--muted-foreground); }
+.empty-state h2 { font-size: 22px; margin-bottom: 8px; }
+.empty-state p { color: var(--muted-foreground); font-size: 14px; margin-bottom: 25px; }
+.login-page { position: relative; min-height: 100vh; color: var(--hero-foreground); background: var(--ink); }
+.login-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 65%; }
+.login-page::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--login-scrim); }
+.login-content { position: relative; z-index: 2; max-width: 1200px; margin: auto; padding: 40px 32px; }
+.login-content .wordmark { color: var(--hero-foreground); }
+.login-content .brand-symbol { color: var(--mint); }
+.login-main { width: 430px; max-width: 100%; padding: 60px 0 40px; }
+.login-main h1 { font-size: 60px; line-height: 1.1; font-weight: 600; margin: 16px 0; }
+.login-subtitle { color: var(--hero-foreground); opacity: .7; font-size: 15px; line-height: 1.7; }
+.login-tabs { display: flex; gap: 25px; border-bottom: 1px solid oklch(0.99 0 0 / .2); margin: 30px 0 24px; }
+.login-tab { padding: 0 0 12px; height: auto; border-radius: 0; border-bottom: 2px solid transparent; opacity: .6; }
+.login-tab:hover { background: transparent; opacity: 1; }
+.login-tab[aria-selected="true"] { opacity: 1; border-color: var(--mint); }
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+.login-form label { font-size: 12px; display: flex; flex-direction: column; gap: 8px; }
+.login-input { height: 46px; width: 100%; background: oklch(0.99 0.004 160 / .08); color: var(--hero-foreground); border: 1px solid oklch(0.99 0 0 / .25); border-radius: 6px; padding: 0 14px; outline: none; font-size: 14px; }
+.login-input:focus { border-color: var(--mint); }
+.login-bottom { color: var(--hero-foreground); opacity: .6; font-size: 11px; margin-top: 40px; }
+.login-caption { position: absolute; z-index: 2; right: 48px; bottom: 45px; font-size: 12px; }
+.login-caption span { display: block; font-family: var(--font-display); font-size: 25px; margin-bottom: 6px; }
+
+/* Each emotional world changes the page, not just its cover. */
+.mood-feliz { --background: oklch(0.98 0.025 95); --primary: oklch(0.49 0.11 80); --accent: oklch(0.93 0.07 90); --border: oklch(0.88 0.045 90); }
+.mood-feliz .mood-title { font-weight: 700; }
+.mood-melancolico { --background: oklch(0.25 0.028 245); --foreground: oklch(0.92 0.015 245); --primary: oklch(0.76 0.075 235); --primary-foreground: oklch(0.2 0.03 245); --muted: oklch(0.31 0.025 245); --muted-foreground: oklch(0.73 0.03 245); --border: oklch(0.37 0.03 245); --accent: oklch(0.32 0.04 245); }
+.mood-melancolico .mood-title { font-family: "Lora", serif; font-style: italic; font-weight: 400; }
+.mood-revoltado { --background: oklch(0.18 0.018 22); --foreground: oklch(0.95 0.012 22); --primary: oklch(0.7 0.2 25); --primary-foreground: oklch(0.15 0.03 25); --muted: oklch(0.24 0.025 22); --muted-foreground: oklch(0.72 0.03 22); --border: oklch(0.31 0.04 22); --accent: oklch(0.28 0.06 22); }
+.mood-revoltado .mood-title { text-transform: uppercase; font-weight: 700; }
+.mood-focado { --background: oklch(0.97 0.014 210); --primary: oklch(0.42 0.085 210); --accent: oklch(0.91 0.03 210); --border: oklch(0.85 0.025 210); }
+.mood-focado .mood-title { font-family: "Space Grotesk", monospace; }
+.mood-energetico { --background: oklch(0.19 0.015 140); --foreground: oklch(0.96 0.02 140); --primary: oklch(0.9 0.19 120); --primary-foreground: oklch(0.2 0.02 140); --muted: oklch(0.27 0.025 140); --muted-foreground: oklch(0.74 0.025 140); --border: oklch(0.34 0.03 140); --accent: oklch(0.29 0.05 140); }
+.mood-energetico .mood-title { font-style: italic; text-transform: uppercase; }
+.mood-nostalgico { --background: oklch(0.965 0.028 50); --primary: oklch(0.5 0.13 30); --accent: oklch(0.91 0.045 50); --border: oklch(0.85 0.045 50); }
+.mood-nostalgico .mood-title { font-family: "Lora", serif; font-weight: 400; }
+.mood-apaixonado { --background: oklch(0.97 0.025 10); --primary: oklch(0.5 0.17 10); --accent: oklch(0.92 0.04 10); --border: oklch(0.87 0.04 10); }
+.mood-apaixonado .mood-title { font-family: "Lora", serif; font-style: italic; font-weight: 400; }
+.mood-desiludido { --background: oklch(0.96 0.022 310); --primary: oklch(0.48 0.08 315); --accent: oklch(0.91 0.03 310); --border: oklch(0.85 0.03 310); }
+.mood-desiludido .mood-title { font-family: "Lora", serif; font-weight: 400; }
+.mood-calmo { --background: oklch(0.97 0.024 150); --primary: oklch(0.45 0.08 150); --accent: oklch(0.91 0.035 150); --border: oklch(0.86 0.03 150); }
+.mood-calmo .mood-title { font-family: "Lora", serif; font-weight: 400; }
+.mood-surpresa { --background: oklch(0.21 0.025 15); --foreground: oklch(0.96 0.01 60); --primary: oklch(0.83 0.12 75); --primary-foreground: oklch(0.2 0.025 15); --muted: oklch(0.28 0.025 15); --muted-foreground: oklch(0.72 0.03 60); --border: oklch(0.35 0.03 15); --accent: oklch(0.31 0.05 15); }
+@media(max-width: 767px) {
+  .site-header { height: auto; }
+  .header-inner { padding: 20px; flex-wrap: wrap; gap: 18px; }
+  .wordmark { font-size: 21px; }
+  .account { font-size: 0; gap: 6px; }
+  .main-nav { order: 3; height: 40px; width: 100%; gap: 24px; }
+  .nav-link { font-size: 13px; }
+  .page-content { padding: 32px 20px; }
+  .page-heading { font-size: 32px; }
+  .mood-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; }
+  .site-footer { margin: 0 20px; }
+  .site-footer span:last-child { display: none; }
+  .hero-inner { padding: 28px 20px; }
+  .mood-hero { min-height: 330px; }
+  .mood-title { font-size: 42px; overflow-wrap: anywhere; }
+  .track-section { padding: 24px 12px 40px; }
+  .track-toolbar { padding: 0 8px; }
+  .track-table th, .track-table td { padding: 12px 6px; }
+  .track-album { display: none; }
+  .track-num { width: 28px; }
+  .track-fav { width: 43px; }
+  .track-time { width: 50px; }
+  .track-disc { display: none; }
+  .login-content { padding: 28px 24px; }
+  .login-main { padding-top: 45px; }
+  .login-main h1 { font-size: 46px; }
+  .login-caption { display: none; }
+  .login-page::before { background: oklch(0.12 0.01 160 / .85); }
+  .favorites-icon { width: 64px; height: 64px; }
+}
+@media(min-width:768px) and (max-width:1023px) { .mood-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition: none !important; animation: none !important; } }

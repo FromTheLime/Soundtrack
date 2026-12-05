@@ -1,1 +1,30 @@
-<p>favoritas works!</p>
+<app-shell>
+  <div class="favorites-heading">
+    <span class="favorites-icon"><app-icone nome="heart" [tamanho]="32" /></span>
+    <div>
+      <p class="eyebrow">Sua coleção pessoal</p>
+      <h1 class="page-heading">Favoritas</h1>
+      <p class="page-intro">As músicas que ficam com você.</p>
+    </div>
+  </div>
+
+  @if (carregando()) {
+    <p class="p-8 text-center text-muted-foreground">Carregando suas favoritas…</p>
+  } @else if (musicas().length) {
+    <div class="section-head">
+      <h2>Guardadas com carinho</h2>
+      <span>{{ musicas().length }} músicas</span>
+    </div>
+    <app-lista-musicas [musicas]="musicas()" />
+  } @else {
+    <div class="empty-state">
+      <app-icone nome="heart" [tamanho]="36" />
+      <h2>Sua coleção começa com um coração.</h2>
+      <p>Nenhuma favorita ainda. Qual música vai ser a primeira?</p>
+      <a routerLink="/sentimentos"
+         class="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+        Descobrir músicas<app-icone nome="arrow-up-right" [tamanho]="16" />
+      </a>
+    </div>
+  }
+</app-shell>

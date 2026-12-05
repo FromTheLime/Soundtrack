@@ -1,1 +1,56 @@
-<p>recomenda-musicas works!</p>
+<app-shell [fullBleed]="true">
+  @if (mood(); as m) {
+    <div class="mood-page mood-{{ m.id }}">
+      <section class="mood-hero">
+        @if (visual().imagem) {
+          <img class="hero-photo" [src]="visual().imagem" [alt]="'Atmosfera ' + m.rotulo.toLowerCase()" />
+        } @else {
+          <div class="hero-photo" [style.background-image]="gradiente(m.id)"></div>
+        }
+        <div class="hero-inner">
+          <a routerLink="/sentimentos" class="hero-back">
+            <app-icone nome="arrow-left" [tamanho]="14" />Todos os sentimentos
+          </a>
+          <p class="hero-kicker">{{ m.id === 'surpresa' ? 'Escolhas da equipe' : 'Sua frequência de hoje' }}</p>
+          <h1 class="mood-title">{{ m.rotulo }}</h1>
+          <p class="hero-caption">{{ visual().legenda }}</p>
+          <p class="hero-meta">
+            <app-icone nome="audio-lines" [tamanho]="14" />Soundtrack · {{ musicas().length }} músicas · {{ visual().tagline }}
+          </p>
+        </div>
+      </section>
+
+      <section class="track-section">
+        <div class="track-toolbar">
+          <div>
+            <h2>Sua trilha sonora</h2>
+            <p>{{ m.id === 'surpresa' ? 'Um pouco do que a gente ama ouvir.' : 'Músicas que combinam com esse momento.' }}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" [disabled]="!musicas().length" (click)="alternarTudo()"
+                    class="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50">
+              <app-icone [nome]="player.tocando() ? 'pause' : 'play'" [tamanho]="16" />
+              {{ player.tocando() ? 'Parar' : 'Tocar tudo' }}
+            </button>
+            <button type="button" aria-label="Ordem aleatória" title="Ordem aleatória"
+                    [attr.aria-pressed]="player.aleatorio()" (click)="player.alternarAleatorio()"
+                    class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-input shadow-sm transition-colors"
+                    [class]="player.aleatorio() ? 'bg-primary text-primary-foreground' : 'bg-background hover:bg-accent'">
+              <app-icone nome="shuffle" [tamanho]="16" />
+            </button>
+          </div>
+        </div>
+
+        @if (carregando()) {
+          <p class="p-8 text-center text-muted-foreground">Procurando músicas para você…</p>
+        } @else if (musicas().length) {
+          <app-lista-musicas [musicas]="musicas()" />
+        } @else {
+          <p class="p-8 text-center text-muted-foreground">Não encontramos músicas agora. Tente de novo em instantes.</p>
+        }
+      </section>
+    </div>
+  } @else {
+    <p class="p-8">Sentimento não encontrado. <a routerLink="/sentimentos" class="underline">Voltar</a></p>
+  }
+</app-shell>
